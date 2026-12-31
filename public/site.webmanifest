@@ -1,0 +1,18 @@
+{
+  "name": "中考化学满分宝典",
+  "short_name": "化学满分宝典",
+  "description": "诊断漏洞、补齐化学用语、实验探究与计算表达，用一条可执行的路径逼近中考化学满分。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#12294a",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

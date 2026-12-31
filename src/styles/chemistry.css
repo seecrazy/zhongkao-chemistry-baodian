@@ -1,0 +1,460 @@
+/* ==========================================================================
+   中考化学满分宝典 · 化学专属视觉层
+   实验室记录本 × 方格纸 × 元素周期表卡 × 钴蓝试剂墨 + 铜色校验章
+   + 石绿正确色 + 酚酞玫红点缀
+   覆盖在 global.css 之后加载，不复制其 11k 行基线样式，只重设令牌与化学元素。
+   ========================================================================== */
+
+:root {
+  /* 纸面 */
+  --paper: #f7f4ec;
+  --paper-strong: #ede7d9;
+  --paper-soft: #fbf8f2;
+  --white: #fffdf8;
+
+  /* 钴蓝试剂墨 */
+  --ink: #12294a;
+  --ink-2: #294364;
+  --ink-3: #4b607c;
+  --muted: #5f6d82;
+
+  /* 线条 */
+  --line: #d8d0c0;
+  --line-soft: rgba(18, 41, 74, 0.12);
+  --line-strong: rgba(18, 41, 74, 0.26);
+
+  /* 酚酞玫红（错误 / 提醒 / 主强调） */
+  --red: #c4306f;
+  --red-deep: #94204f;
+  --red-soft: #fbe6ef;
+
+  /* 铜色校验章 */
+  --gold: #b26a2e;
+  --gold-deep: #7c4518;
+  --gold-soft: #f6e7d4;
+
+  /* 石绿（正确 / 通过） */
+  --green: #25765d;
+  --green-deep: #17513f;
+  --green-soft: #e1f1eb;
+
+  /* 试剂蓝 / 辅助色 */
+  --blue: #2d55a3;
+  --plum: #7b5b83;
+
+  /* 化学语义别名 */
+  --cobalt: #12294a;
+  --copper: #b26a2e;
+  --phenol: #d63384;
+  --stone-green: #25765d;
+
+  --shadow-sm: 0 2px 0 rgba(18, 41, 74, 0.04), 0 10px 30px rgba(18, 41, 74, 0.06);
+  --shadow-md: 0 18px 50px rgba(18, 41, 74, 0.11);
+  --shadow-lg: 0 28px 80px rgba(18, 41, 74, 0.16);
+}
+
+/* ---------- 方格纸底 ---------- */
+
+body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 7% 0%, rgba(178, 106, 46, 0.11), transparent 27rem),
+    radial-gradient(circle at 96% 22%, rgba(214, 51, 132, 0.055), transparent 24rem),
+    radial-gradient(circle at 46% 100%, rgba(45, 85, 163, 0.05), transparent 30rem),
+    linear-gradient(rgba(18, 41, 74, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 41, 74, 0.03) 1px, transparent 1px);
+  background-size: auto, auto, auto, 28px 28px, 28px 28px;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--red-soft);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(178, 106, 46, 0.72);
+}
+
+/* ---------- 首页英雄区 ---------- */
+
+.home-hero {
+  background:
+    radial-gradient(circle at 12% 6%, rgba(178, 106, 46, 0.15), transparent 28rem),
+    radial-gradient(circle at 90% 28%, rgba(214, 51, 132, 0.085), transparent 24rem),
+    linear-gradient(180deg, rgba(255, 253, 248, 0.42), transparent 72%);
+}
+
+/* 右上角巨型“元素周期表卡”与铜色虚线环 */
+.home-hero::before {
+  top: -14%;
+  right: -7%;
+  width: 38vw;
+  height: 38vw;
+  border: 1px solid rgba(18, 41, 74, 0.08);
+  border-radius: 34px;
+  background: linear-gradient(150deg, rgba(214, 51, 132, 0.035), rgba(18, 41, 74, 0.015) 55%, transparent);
+  transform: rotate(10deg);
+}
+
+.home-hero::after {
+  top: 9%;
+  right: 2%;
+  width: 27vw;
+  height: 27vw;
+  border: 1px dashed rgba(178, 106, 46, 0.2);
+  border-radius: 50%;
+}
+
+.hero-accent::after {
+  background: linear-gradient(90deg, transparent, rgba(196, 48, 111, 0.28), transparent);
+}
+
+.home-hero__visual > .hero-paper {
+  z-index: 1;
+}
+
+.hero-paper {
+  background-color: var(--white);
+  background-image:
+    linear-gradient(rgba(18, 41, 74, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 41, 74, 0.045) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(178, 106, 46, 0.07), transparent 46%);
+  background-size: 22px 22px, 22px 22px, auto;
+  transform: rotate(-1.2deg) translateX(22px);
+}
+
+.hero-paper::before {
+  background: linear-gradient(90deg, var(--ink) 0 62%, var(--gold) 62% 100%);
+}
+
+.hero-stamp {
+  border-color: var(--gold);
+  color: var(--gold-deep);
+  background: rgba(246, 231, 212, 0.36);
+}
+
+.hero-note__seal {
+  background: var(--green);
+}
+
+/* 元素周期表卡 */
+.hero-element-tile {
+  position: absolute;
+  top: 8px;
+  left: -14px;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "num mass"
+    "sym sym"
+    "name name";
+  width: 112px;
+  padding: 12px 13px 11px;
+  border: 1px solid rgba(18, 41, 74, 0.9);
+  border-radius: 14px;
+  color: var(--paper);
+  background:
+    linear-gradient(155deg, rgba(255, 253, 248, 0.14), transparent 40%),
+    linear-gradient(160deg, #1b3a63, #12294a 62%);
+  box-shadow:
+    0 20px 44px rgba(18, 41, 74, 0.3),
+    inset 0 0 0 3px rgba(247, 244, 236, 0.05);
+  transform: rotate(-5deg);
+}
+
+.hero-element-tile::before {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(226, 167, 101, 0.42);
+  border-radius: 9px;
+  content: "";
+  pointer-events: none;
+}
+
+.hero-element-tile small {
+  grid-area: num;
+  color: #e2a765;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero-element-tile em {
+  grid-area: mass;
+  color: rgba(247, 244, 236, 0.68);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-style: normal;
+  line-height: 1.4;
+}
+
+.hero-element-tile strong {
+  grid-area: sym;
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hero-element-tile span {
+  grid-area: name;
+  margin-top: 4px;
+  color: rgba(247, 244, 236, 0.82);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+}
+
+.hero-element-tile::after {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--phenol);
+  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.22);
+  content: "";
+}
+
+/* 锥形瓶装饰（在记录本之后） */
+.hero-flask {
+  position: absolute;
+  right: calc(50% - 297px);
+  bottom: 0;
+  z-index: 0;
+  width: 134px;
+  pointer-events: none;
+  transform: rotate(6deg);
+  filter: drop-shadow(0 16px 24px rgba(18, 41, 74, 0.14));
+}
+
+.hero-flask svg {
+  width: 100%;
+  height: auto;
+}
+
+/* 今日反应条：把方程式写进视觉中心 */
+.chem-equation-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 20px 0 10px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    linear-gradient(120deg, rgba(255, 253, 248, 0.92), rgba(246, 231, 212, 0.42));
+  box-shadow: 0 2px 0 rgba(18, 41, 74, 0.03), 0 14px 30px rgba(18, 41, 74, 0.05);
+}
+
+.chem-equation-strip__label {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: var(--paper);
+  background: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.chem-equation-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border: 1px solid rgba(18, 41, 74, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.92);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.chem-equation-chip b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.chem-equation-chip i {
+  color: var(--gold-deep);
+  font-style: normal;
+  font-size: 11px;
+}
+
+.chem-equation-chip:nth-of-type(2) b {
+  color: var(--ink-2);
+}
+
+.chem-equation-strip__note {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+/* ---------- 首页模块卡：元素周期表卡观感 ---------- */
+
+.home-module {
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid var(--module-accent);
+  background:
+    linear-gradient(160deg, rgba(255, 253, 248, 0.92), rgba(251, 248, 242, 0.72));
+}
+
+.home-module::after {
+  position: absolute;
+  right: -34px;
+  bottom: -42px;
+  width: 128px;
+  height: 128px;
+  border: 1px solid var(--line-soft);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.home-module__glyph {
+  border: 1px solid var(--module-accent);
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(18, 41, 74, 0.035));
+  box-shadow: inset 0 0 0 3px rgba(255, 253, 248, 0.7);
+}
+
+.home-module__index {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(18, 41, 74, 0.055);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- 深色分区：钴蓝方格 ---------- */
+
+.section--ink,
+.home-final {
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(rgba(247, 244, 236, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 244, 236, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 86% 12%, rgba(214, 51, 132, 0.16), transparent 24rem),
+    radial-gradient(circle at 8% 88%, rgba(178, 106, 46, 0.15), transparent 22rem);
+  background-size: 32px 32px, 32px 32px, auto, auto;
+}
+
+/* 首页主按钮在钴蓝底上更醒目 */
+.home-start-main {
+  background: linear-gradient(135deg, #1b3a63, var(--ink));
+}
+
+.home-start-main:hover {
+  background: linear-gradient(135deg, #234876, #173760);
+}
+
+/* ---------- 微课与正文中的化学语气 ---------- */
+
+.lesson-article th {
+  white-space: nowrap;
+}
+
+/* 化学方程式块/行内代码的钴蓝试剂墨 */
+.lesson-article code {
+  border-radius: 6px;
+  background: rgba(18, 41, 74, 0.06);
+  color: var(--ink);
+}
+
+/* 图示内联色与站点令牌同源，无需在此覆盖 */
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 1220px) {
+  .home-hero__visual > .hero-paper {
+    transform: rotate(-1.2deg);
+  }
+
+  .hero-element-tile {
+    top: 6px;
+    left: -14px;
+    width: 108px;
+  }
+
+  .hero-flask {
+    display: none;
+  }
+}
+
+@media (min-width: 981px) {
+  .lesson-layout {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero-element-tile {
+    top: 8px;
+    left: calc(50% - 232px);
+    width: 108px;
+  }
+
+  .hero-flask {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .chem-equation-strip__note {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-element-tile,
+  .hero-flask {
+    display: none;
+  }
+
+  .hero-paper {
+    transform: none;
+  }
+
+  .chem-equation-strip {
+    gap: 8px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .chem-equation-chip {
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .chem-equation-strip__label {
+    letter-spacing: 0.08em;
+  }
+
+  .chem-equation-chip {
+    font-size: 11px;
+  }
+}
+
+@media print {
+  .chem-equation-strip,
+  .hero-element-tile,
+  .hero-flask {
+    display: none;
+  }
+}

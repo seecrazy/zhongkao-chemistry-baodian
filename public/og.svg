@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="中考化学满分宝典：把每个方程式，写成得分点。">
+  <defs>
+    <pattern id="og-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#12294a" stroke-opacity=".06" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="og-glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b26a2e" stop-opacity=".14"/>
+      <stop offset=".55" stop-color="#f7f4ec" stop-opacity="0"/>
+      <stop offset="1" stop-color="#d63384" stop-opacity=".08"/>
+    </linearGradient>
+    <clipPath id="og-flask-clip">
+      <path d="M76 14v52L30 170a22 22 0 0 0 20 32h80a22 22 0 0 0 20-32L104 66V14z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="630" fill="#f7f4ec"/>
+  <rect width="1200" height="630" fill="url(#og-grid)"/>
+  <rect width="1200" height="630" fill="url(#og-glow)"/>
+  <rect x="26" y="26" width="1148" height="578" rx="28" fill="none" stroke="#d8d0c0" stroke-width="2"/>
+  <rect x="26" y="26" width="1148" height="10" rx="5" fill="#12294a"/>
+
+  <g font-family="'Noto Sans SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="84" y="88" width="46" height="4" rx="2" fill="#b26a2e"/>
+    <text x="144" y="97" font-size="20" font-weight="700" letter-spacing="3.5" fill="#b26a2e">ZHONGKAO CHEMISTRY · 中考化学</text>
+
+    <g font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',serif" font-weight="700" fill="#12294a">
+      <text x="80" y="236" font-size="104" letter-spacing="-2">中考化学</text>
+      <text x="80" y="350" font-size="104" letter-spacing="-2">满分宝典</text>
+    </g>
+
+    <text x="84" y="422" font-size="33" font-weight="700" fill="#c4306f">把每个方程式，写成得分点。</text>
+    <text x="84" y="480" font-size="21" fill="#4b607c">诊断 → 微课 → 专项训练 → 错题复习 → 限时模考</text>
+
+    <g font-size="18" font-weight="700" fill="#fffdf8">
+      <rect x="84" y="516" width="190" height="46" rx="23" fill="#12294a"/>
+      <text x="179" y="545" text-anchor="middle">1002 道精编题</text>
+      <rect x="290" y="516" width="196" height="46" rx="23" fill="#b26a2e"/>
+      <text x="388" y="545" text-anchor="middle">20 节核心微课</text>
+      <rect x="502" y="516" width="196" height="46" rx="23" fill="#25765d"/>
+      <text x="600" y="545" text-anchor="middle">200 套智能组卷</text>
+    </g>
+
+    <!-- 元素周期表卡 -->
+    <g transform="rotate(-5 902 220)">
+      <rect x="806" y="108" width="192" height="224" rx="22" fill="#12294a"/>
+      <rect x="819" y="121" width="166" height="198" rx="15" fill="none" stroke="#f7f4ec" stroke-opacity=".28" stroke-width="1.5"/>
+      <text x="836" y="156" font-family="Consolas,monospace" font-size="20" font-weight="700" fill="#e2a765">12</text>
+      <text x="986" y="156" text-anchor="end" font-family="Consolas,monospace" font-size="15" fill="#e2a765" opacity=".9">24.31</text>
+      <text x="836" y="250" font-family="'Noto Serif SC','Songti SC',serif" font-size="78" font-weight="700" fill="#fffdf8">Mg</text>
+      <text x="838" y="298" font-size="27" font-weight="700" letter-spacing="6" fill="#cdd8e6">镁</text>
+      <circle cx="962" cy="290" r="7" fill="#e24a8c"/>
+    </g>
+
+    <!-- 锥形瓶 -->
+    <g transform="translate(930 340) scale(.92)">
+      <path d="M68 12h44" fill="none" stroke="#12294a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M76 14v52L30 170a22 22 0 0 0 20 32h80a22 22 0 0 0 20-32L104 66V14" fill="#fffdf8" stroke="#12294a" stroke-width="7" stroke-linejoin="round"/>
+      <g clip-path="url(#og-flask-clip)">
+        <rect x="16" y="140" width="148" height="76" fill="#e24a8c" opacity=".86"/>
+        <circle cx="70" cy="160" r="5.5" fill="#fffdf8" opacity=".8"/>
+        <circle cx="98" cy="152" r="3.8" fill="#fffdf8" opacity=".7"/>
+        <circle cx="112" cy="170" r="2.8" fill="#fffdf8" opacity=".6"/>
+        <circle cx="84" cy="176" r="2.2" fill="#fffdf8" opacity=".6"/>
+      </g>
+      <path d="M116 104l10 4M124 122l10 3M44 110l10-4M52 126l10-3" fill="none" stroke="#12294a" stroke-width="3" stroke-linecap="round" opacity=".26"/>
+      <text x="90" y="56" text-anchor="middle" font-family="Consolas,monospace" font-size="12" font-weight="700" fill="#b26a2e">H₂O</text>
+    </g>
+
+    <!-- 铜色校验章 -->
+    <g transform="rotate(-10 1068 488)">
+      <circle cx="1068" cy="488" r="60" fill="#f7f4ec" fill-opacity=".82" stroke="#b26a2e" stroke-width="3.5"/>
+      <circle cx="1068" cy="488" r="51" fill="none" stroke="#b26a2e" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <g font-family="'Noto Serif SC','Songti SC',serif" font-size="25" font-weight="700" fill="#7c4518" text-anchor="middle">
+        <text x="1068" y="484">满分</text>
+        <text x="1068" y="514">训练</text>
+      </g>
+    </g>
+  </g>
+</svg>

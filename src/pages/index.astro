@@ -1,0 +1,487 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeToday from '../components/HomeToday';
+import { FIVE_GATES, METHOD_STEPS, START_ROUTES } from '../data/site';
+import { MODULES } from '../data/modules';
+import { QUESTIONS, ALL_QUESTIONS } from '../data/questions';
+import { FORMULAS } from '../data/formulas';
+import { MOCK_PAPER } from '../data/papers';
+import { withBase } from '../lib/paths';
+
+const lessonEntries = await getCollection('lessons');
+const lessons = lessonEntries
+  .map((lesson) => ({
+    slug: lesson.id,
+    title: lesson.data.title,
+    moduleId: lesson.data.moduleId,
+    time: lesson.data.time,
+  }))
+  .sort((a, b) => {
+    const moduleA = MODULES.findIndex((module) => module.id === a.moduleId);
+    const moduleB = MODULES.findIndex((module) => module.id === b.moduleId);
+    return moduleA === moduleB ? a.title.localeCompare(b.title, 'zh-CN') : moduleA - moduleB;
+  });
+const questionRefs = QUESTIONS.map((question) => ({
+  id: question.id,
+  moduleId: question.moduleId,
+}));
+const mockQuestionCount = MOCK_PAPER.sections.reduce(
+  (total, section) => total + section.questionIds.length,
+  0,
+);
+const moduleQuestionCount = (moduleId: string) =>
+  QUESTIONS.filter((question) => question.moduleId === moduleId).length;
+const experimentAndCalcCount = QUESTIONS.filter((question) => question.type === 'solve').length;
+---
+
+<BaseLayout>
+  <section class="home-hero">
+    <div class="container home-hero__grid">
+      <div class="home-hero__copy reveal">
+        <span class="eyebrow">中考化学 · 满分训练系统</span>
+        <h1>
+          把每个方程式，<br />
+          <span class="hero-accent">写成得分点。</span>
+        </h1>
+        <p class="home-hero__lead">
+          化学的分数，常常丢在细节里：一个漏写的条件、一个没配平的系数、一句没写全的实验结论。
+          用一次诊断找到漏洞，再用微课、专项训练与限时卷，把化学用语、实验探究、计算和酸碱盐转化练成稳定得分。
+        </p>
+        <div class="btn-row home-hero__actions">
+          <a class="btn btn--ink btn--lg" href={withBase('/diagnose/')}>
+            开始 16 分钟诊断
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn--ghost btn--lg" href={withBase('/path/')}>
+            先看满分路线
+          </a>
+        </div>
+        <div class="home-hero__meta">
+          <span><i></i>无需注册</span>
+          <span><i></i>学习数据保存在本机</span>
+          <span><i></i>80 / 100 / 120 分制适配</span>
+        </div>
+      </div>
+
+      <div class="home-hero__visual reveal">
+        <div class="hero-paper">
+          <div class="hero-paper__top">
+            <span>中考化学 · 实验记录本</span>
+            <small>NO. 001 / 2026</small>
+          </div>
+          <div class="hero-paper__title">
+            <span>今日训练目标</span>
+            <strong>每个方程式，<br />都写成得分点。</strong>
+          </div>
+          <div class="hero-score-line">
+            <span>满分底盘</span>
+            <strong>100<small>/100</small></strong>
+          </div>
+          <ul class="hero-check-list">
+            <li><span>01</span><strong>化学用语写得对</strong><em>已过</em></li>
+            <li><span>02</span><strong>方程式配平标条件</strong><em>已过</em></li>
+            <li><span>03</span><strong>实验题答全得分点</strong><em>加固中</em></li>
+            <li><span>04</span><strong>酸碱盐推断找突破口</strong><em>训练中</em></li>
+          </ul>
+          <div class="hero-paper__footer">
+            <span>CHEMISTRY · 中考化学</span>
+            <span>把每个方程式，写成得分点。</span>
+          </div>
+          <div class="hero-stamp" aria-hidden="true">
+            <span>满分</span>
+            <span>训练</span>
+          </div>
+        </div>
+        <div class="hero-element-tile" aria-hidden="true">
+          <small>12</small>
+          <strong>Mg</strong>
+          <span>镁</span>
+          <em>24.31</em>
+        </div>
+        <div class="hero-flask" aria-hidden="true">
+          <svg viewBox="0 0 180 214" role="presentation" focusable="false">
+            <defs>
+              <clipPath id="hero-flask-clip">
+                <path d="M76 14v52L30 170a22 22 0 0 0 20 32h80a22 22 0 0 0 20-32L104 66V14z" />
+              </clipPath>
+            </defs>
+            <path d="M70 14h40" fill="none" stroke="#12294a" stroke-width="7" stroke-linecap="round" />
+            <path
+              d="M76 14v52L30 170a22 22 0 0 0 20 32h80a22 22 0 0 0 20-32L104 66V14"
+              fill="#fffdf8"
+              stroke="#12294a"
+              stroke-width="7"
+              stroke-linejoin="round"
+            />
+            <g clip-path="url(#hero-flask-clip)">
+              <rect x="16" y="140" width="148" height="72" fill="#e24a8c" opacity=".86" />
+              <circle cx="70" cy="160" r="5.5" fill="#fffdf8" opacity=".8" />
+              <circle cx="98" cy="152" r="3.8" fill="#fffdf8" opacity=".7" />
+              <circle cx="112" cy="170" r="2.8" fill="#fffdf8" opacity=".6" />
+              <circle cx="84" cy="176" r="2.2" fill="#fffdf8" opacity=".6" />
+            </g>
+            <path
+              d="M116 104l10 4M124 122l10 3M44 110l10-4M52 126l10-3"
+              fill="none"
+              stroke="#12294a"
+              stroke-width="3"
+              stroke-linecap="round"
+              opacity=".26"
+            />
+            <text
+              x="90"
+              y="56"
+              text-anchor="middle"
+              font-family="Consolas, monospace"
+              font-size="11"
+              font-weight="700"
+              fill="#b26a2e">H₂O</text>
+          </svg>
+        </div>
+        <div class="hero-note hero-note--top">
+          <span class="hero-note__number">01</span>
+          <div>
+            <strong>先定位，再努力</strong>
+            <p>诊断会告诉你，最该先补的三个漏洞。</p>
+          </div>
+        </div>
+        <div class="hero-note hero-note--bottom">
+          <span class="hero-note__seal">化</span>
+          <div>
+            <strong>每天一个小闭环</strong>
+            <p>学一课 · 做一题 · 复盘一题</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="home-stat-strip reveal">
+        <div>
+          <strong>{ALL_QUESTIONS.length}</strong>
+          <span>道原创精编题</span>
+        </div>
+        <div>
+          <strong>{lessons.length}</strong>
+          <span>节核心微课</span>
+        </div>
+        <div>
+          <strong>{MODULES.length}</strong>
+          <span>大知识模块</span>
+        </div>
+        <div>
+          <strong>{FORMULAS.length}</strong>
+          <span>条公式与结论</span>
+        </div>
+        <div>
+          <strong>{mockQuestionCount}</strong>
+          <span>题手写仿真卷</span>
+        </div>
+        <p>一个真正可以执行的训练系统，而不是收藏夹里的“改天再看”。</p>
+      </div>
+
+      <div class="chem-equation-strip reveal" aria-hidden="true">
+        <span class="chem-equation-strip__label">今日反应</span>
+        <span class="chem-equation-chip">
+          <b>2H₂O</b>
+          <i>—通电→</i>
+          <b>2H₂↑ + O₂↑</b>
+        </span>
+        <span class="chem-equation-chip">
+          <b>CaCO₃ + 2HCl</b>
+          <i>=</i>
+          <b>CaCl₂ + H₂O + CO₂↑</b>
+        </span>
+        <span class="chem-equation-chip">
+          <b>NaOH + HCl</b>
+          <i>=</i>
+          <b>NaCl + H₂O</b>
+        </span>
+        <span class="chem-equation-strip__note">
+          共 {experimentAndCalcCount} 道实验探究与计算综合题 · 按评分点自评
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight home-today-section" id="today">
+    <div class="container">
+      <HomeToday
+        questions={questionRefs}
+        lessons={lessons}
+        baseUrl={withBase('/')}
+        client:load
+      />
+    </div>
+  </section>
+
+  <section class="section home-pain-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header__copy">
+          <span class="eyebrow">Why points disappear</span>
+          <h2 class="section-title">丢分，往往不是因为“不会”</h2>
+          <p class="section-lead">
+            更多时候，是化学式大小写写混、方程式漏了条件、实验题没写全操作与结论，
+            或者在推断题上卡住一个突破口，把后面会做的分也拖没了。这些都不是靠“再多刷几套”自动解决的。
+          </p>
+        </div>
+        <p class="section-header__aside">
+          先承认问题真实存在，才能停止用“粗心”掩盖可修复的漏洞。
+        </p>
+      </div>
+      <div class="pain-grid">
+        <article class="pain-card reveal">
+          <span class="pain-card__index">01</span>
+          <div class="pain-card__icon" aria-hidden="true">?</div>
+          <h3>基础题“会，但不确定”</h3>
+          <p>化学式、离子符号与化合价大概记得；方程式条件、配平系数、大小写一紧张就漏。</p>
+          <span class="pain-card__fix">修复：化学用语 + 条件 + 30 秒回读</span>
+        </article>
+        <article class="pain-card reveal">
+          <span class="pain-card__index">02</span>
+          <div class="pain-card__icon" aria-hidden="true">±</div>
+          <h3>中档题“会，但写不全”</h3>
+          <p>实验题知道现象却写不出操作与结论；计算题比例列对，步骤、单位与“答”却丢了分。</p>
+          <span class="pain-card__fix">修复：评分点表达 + 计算六步模板</span>
+        </article>
+        <article class="pain-card reveal">
+          <span class="pain-card__index">03</span>
+          <div class="pain-card__icon" aria-hidden="true">⏱</div>
+          <h3>考场“会，但做不完”</h3>
+          <p>在酸碱盐推断里不肯走，在计算题里反复验算，最后会做的题没时间写，检查也来不及。</p>
+          <span class="pain-card__fix">修复：限时训练 + 答题止损线</span>
+        </article>
+      </div>
+      <div class="pain-quote reveal">
+        <span class="pain-quote__mark" aria-hidden="true">“</span>
+        <p>满分能力，不是知道更多偏题怪题，而是让化学用语、实验表达和计算步骤，在考场上稳定地变成分数。</p>
+        <span class="pain-quote__seal" aria-hidden="true">稳</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink home-gates-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header__copy">
+          <span class="eyebrow">Five gates</span>
+          <h2 class="section-title">通往满分的五道关</h2>
+          <p class="section-lead">
+            不跳过基础去追压轴题，也不在基础题上无限重复。五道关按顺序推进，每一关都有可检查的出口。
+          </p>
+        </div>
+        <a class="btn btn--light" href={withBase('/path/')}>查看完整路线 ↗</a>
+      </div>
+      <div class="gate-grid">
+        {FIVE_GATES.map((gate, index) => (
+          <article class="gate-card reveal">
+            <div class="gate-card__top">
+              <span class="gate-card__number">{gate.number}</span>
+              <span class="gate-card__bar"></span>
+              <span class="gate-card__index">0{index + 1}</span>
+            </div>
+            <h3>{gate.title}</h3>
+            <p>{gate.description}</p>
+            <div class="gate-card__detail">{gate.detail}</div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section home-diagnose-section">
+    <div class="container home-diagnose-grid">
+      <div class="home-diagnose__copy reveal">
+        <span class="eyebrow">Diagnose first</span>
+        <h2 class="section-title">别用“感觉”决定<br />先复习哪一章</h2>
+        <p class="section-lead">
+          16 道题覆盖八大模块与三个难度层级。诊断看正确率、模块表现和错误分布，
+          不制造虚假的分数预测，只回答一个问题：下一步最该补哪里？
+        </p>
+        <div class="diagnose-feature-list">
+          <div>
+            <span>01</span>
+            <strong>模块热区</strong>
+            <p>看清化学用语、空气与氧气、水与溶液、金属、酸碱盐、实验、计算、社会八个模块的真实状态。</p>
+          </div>
+          <div>
+            <span>02</span>
+            <strong>三层表现</strong>
+            <p>基础、中档、综合分别定位，不把时间投错方向。</p>
+          </div>
+          <div>
+            <span>03</span>
+            <strong>7 天修复</strong>
+            <p>诊断结束直接生成一周任务：微课、专项、错题复习按天排好。</p>
+          </div>
+        </div>
+        <a class="btn btn--ink" href={withBase('/diagnose/')}>
+          开始诊断
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="diagnose-visual reveal">
+        <div class="diagnose-paper">
+          <div class="diagnose-paper__head">
+            <div>
+              <span>满分诊断报告</span>
+              <strong>模块掌握度</strong>
+            </div>
+            <span class="diagnose-paper__stamp">诊断</span>
+          </div>
+          <div class="diagnose-score-row">
+            <div class="diagnose-score">
+              <strong>78</strong>
+              <span>%</span>
+              <small>正确率</small>
+            </div>
+            <div class="diagnose-tier">
+              <span><i style="width: 92%"></i>基础 92%</span>
+              <span><i style="width: 76%"></i>中档 76%</span>
+              <span><i style="width: 48%"></i>综合 48%</span>
+            </div>
+          </div>
+          <div class="diagnose-modules">
+            <div><span>化学用语</span><i><b style="width: 88%"></b></i><em>88%</em></div>
+            <div><span>空气与氧气</span><i><b style="width: 64%"></b></i><em>64%</em></div>
+            <div><span>水与溶液</span><i><b style="width: 80%"></b></i><em>80%</em></div>
+            <div><span>金属与材料</span><i><b style="width: 52%"></b></i><em>52%</em></div>
+            <div><span>酸碱盐转化</span><i><b style="width: 40%"></b></i><em>40%</em></div>
+            <div><span>实验与探究</span><i><b style="width: 58%"></b></i><em>58%</em></div>
+          </div>
+          <div class="diagnose-next">
+            <span>优先修复</span>
+            <strong>酸碱盐转化 · 金属与材料 · 实验探究</strong>
+            <small>生成 7 天修复计划</small>
+          </div>
+        </div>
+        <div class="diagnose-float">
+          <span>今天开始</span>
+          <strong>16 分钟</strong>
+          <small>16 道题 · 自动判分</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper home-method-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header__copy">
+          <span class="eyebrow">Training loop</span>
+          <h2 class="section-title">每次练习，都走完同一个闭环</h2>
+          <p class="section-lead">
+            看懂不等于会做，会做不等于做对，做对不等于考场还能做对。四个动作，让一次练习真正留下东西。
+          </p>
+        </div>
+      </div>
+      <div class="method-steps">
+        {METHOD_STEPS.map((step, index) => (
+          <article class="method-step reveal">
+            <span class="method-step__number">{step.number}</span>
+            <div class="method-step__line"></div>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+            {index < METHOD_STEPS.length - 1 && <span class="method-step__arrow" aria-hidden="true">→</span>}
+          </article>
+        ))}
+      </div>
+      <div class="method-callout reveal">
+        <div>
+          <span class="eyebrow eyebrow--gold">Spaced review</span>
+          <h3>错题不是抄一遍，而是在最该出现的时候再出现</h3>
+          <p>按 1、3、7、21、45 天安排复习，每次重新作答，再判断掌握程度。</p>
+        </div>
+        <a class="btn btn--gold" href={withBase('/review/')}>打开错题本 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section home-routes-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header__copy">
+          <span class="eyebrow">Choose a route</span>
+          <h2 class="section-title">你现在，最需要哪一步？</h2>
+          <p class="section-lead">
+            不同基础的人，不该用同一种复习顺序。先选一个阶段，再把每天的任务缩小到能完成。
+          </p>
+        </div>
+        <a class="text-link" href={withBase('/path/')}>查看五关与时间安排 ↗</a>
+      </div>
+      <div class="route-grid">
+        {START_ROUTES.map((route) => (
+          <article class={`route-card route-card--${route.accent} reveal`}>
+            <span class="route-card__eyebrow">{route.eyebrow}</span>
+            <h3>{route.title}</h3>
+            <p>{route.description}</p>
+            <ul>
+              {route.focus.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <div class="route-card__footer">
+              <span>{route.lesson}</span>
+              <a class="route-card__arrow" href={withBase('/diagnose/')} aria-label={`选择${route.title}路线并开始诊断`}>
+                ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight home-map-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header__copy">
+          <span class="eyebrow">Knowledge map</span>
+          <h2 class="section-title">八大模块，一张可以走完的地图</h2>
+          <p class="section-lead">
+            从物质的构成到化学与社会：每个模块都有微课、专项题和掌握度记录，按元素周期表的方式排成八张卡。
+          </p>
+        </div>
+        <a class="btn btn--ghost" href={withBase('/map/')}>打开知识地图</a>
+      </div>
+      <div class="home-module-grid">
+        {MODULES.map((module) => (
+          <a class={`home-module home-module--${module.accent} reveal`} href={`${withBase('/map/')}#${module.id}`}>
+            <div class="home-module__top">
+              <span class="home-module__index">{module.index}</span>
+              <span class="home-module__glyph" aria-hidden="true">{module.glyph}</span>
+            </div>
+            <h3>{module.title}</h3>
+            <p>{module.description}</p>
+            <div class="home-module__bottom">
+              <span>{module.lessonSlugs.length} 节微课</span>
+              <span>{moduleQuestionCount(module.id)} 道题</span>
+              <i aria-hidden="true">↗</i>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-final">
+    <div class="container home-final__inner reveal">
+      <div class="home-final__stamp" aria-hidden="true">
+        <span>把每个</span>
+        <span>方程式写成得分</span>
+      </div>
+      <div class="home-final__copy">
+        <span class="eyebrow eyebrow--gold">Your next step</span>
+        <h2>从今天的一个方程式开始，<br />而不是从焦虑开始。</h2>
+        <p>先诊断，再训练，最后用限时卷验证。你的化学满分路线，今天就可以开始。</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--gold btn--lg" href={withBase('/diagnose/')}>开始 16 分钟诊断</a>
+        <a class="btn btn--light btn--lg" href={withBase('/mocks/')}>直接进入模考</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
